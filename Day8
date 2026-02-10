@@ -1,0 +1,24 @@
+import numpy as np
+# Step 1: Create a 5x3 array of random integers between 50 and 100
+np.random.seed(0)   # (Optional) for reproducible results
+scores = np.random.randint(50, 101, size=(5, 3))
+# Step 2: Calculate column-wise mean (mean of each subject)
+subject_mean = np.mean(scores, axis=0)
+# Step 3: Subtract the mean from original scores using broadcasting
+centered_scores = scores - subject_mean
+# Step 4: Print results
+print("Original Scores:\n", scores)
+print("\nSubject-wise Mean:\n", subject_mean)
+print("\nCentered Scores (Normalized Data):\n", centered_scores)
+
+
+import numpy as np
+# Step 1: Create 1D array from 0 to 23
+data = np.arange(24)
+# Step 2: Reshape into (4, 3, 2)
+reshaped_data = data.reshape(4, 3, 2)
+# Step 3: Transpose to get shape (4, 2, 3)
+final_data = reshaped_data.transpose(0, 2, 1)
+# Step 4: Print results
+print("Final Shape:", final_data.shape)
+print("Final Array:\n", final_data)
